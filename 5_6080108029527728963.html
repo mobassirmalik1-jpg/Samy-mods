@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAMY MODS · Premium App Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a10;--card:#17171c;--field:#222227;--line:#2c2c33;--text:#f3f3f7;--mute:#8a8a96;--g:linear-gradient(135deg,#8b5cf6,#3b82f6);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:2px solid #8b5cf6;outline-offset:2px}
+.logo{font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,#6d5df0,#4f7cf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hide{display:none!important}
+/* auth */
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:36px;padding:36px 26px;box-shadow:0 0 60px rgba(99,70,240,.18)}
+.box .logo{font-size:44px;text-align:center;line-height:1}
+.sub{text-align:center;color:var(--mute);letter-spacing:.22em;font-size:12px;margin:12px 0 28px}
+.tabs{display:flex;background:var(--field);border:1px solid var(--line);border-radius:99px;padding:5px;margin-bottom:22px}
+.tabs button{flex:1;padding:13px;border-radius:99px;background:none;color:var(--mute);font-weight:600}
+.tabs button.on{background:var(--g);color:#fff;box-shadow:0 4px 18px rgba(99,102,241,.4)}
+.in{display:flex;align-items:center;gap:12px;background:var(--field);border:1px solid var(--line);border-radius:20px;padding:0 18px;margin-bottom:14px}
+.in input{flex:1;background:none;border:0;outline:0;padding:17px 0;min-width:0}
+.in input::placeholder{color:var(--mute)}
+.in:focus-within{border-color:#7c6cf5}
+.big{width:100%;padding:17px;border-radius:99px;background:var(--g);color:#fff;font-weight:700;font-size:17px;margin-top:6px}
+.or{display:flex;align-items:center;gap:14px;color:var(--mute);font-size:14px;margin:22px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.ghost{width:100%;padding:16px;border-radius:99px;background:var(--field);border:1px solid var(--line);font-weight:600;font-size:16px}
+.legal{text-align:center;color:var(--mute);font-size:13px;margin:22px 0 0}
+.err{color:#fb7185;font-size:13px;min-height:18px;margin:0 4px 8px}
+/* store */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(10,10,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+header .logo{font-size:22px}
+.search{flex:1;min-width:150px;background:var(--field);border:1px solid var(--line);border-radius:99px;padding:11px 18px;outline:0}
+.pill{background:var(--field);border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:14px;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+.hello{margin:6px 0 18px}
+.hello h2{margin:0 0 4px;font-size:26px;letter-spacing:-.02em}
+.hello p{margin:0;color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px}
+.chip{flex:none;padding:9px 16px;border-radius:99px;background:var(--field);border:1px solid var(--line);color:var(--mute);font-weight:600;font-size:14px}
+.chip.on{background:var(--g);border-color:transparent;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.app{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;text-align:left;width:100%}
+.app:hover{border-color:#5b4fd6}
+.ico{flex:none;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:30px}
+.app b{display:block;font-size:16px}
+.app small{color:var(--mute);font-size:13px}
+.get{margin-left:auto;flex:none;background:var(--g);color:#fff;border-radius:99px;padding:8px 18px;font-weight:700;font-size:14px}
+.empty{color:var(--mute);text-align:center;padding:50px 0}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:30px 30px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+.top{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.top .ico{width:84px;height:84px;font-size:42px;border-radius:24px}
+.top h3{margin:0 0 4px;font-size:22px}
+.stats{display:flex;border:1px solid var(--line);border-radius:18px;margin:16px 0}
+.stats div{flex:1;text-align:center;padding:12px 4px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block}
+.stats small{color:var(--mute);font-size:12px}
+.sheet p{color:#c9c9d3;line-height:1.55;margin:0 0 18px}
+.close{background:none;color:var(--mute);width:100%;padding:14px;margin-top:6px}
+.in select,.in textarea{flex:1;background:none;border:0;outline:0;padding:17px 0;min-width:0;resize:vertical}
+.in select option{background:#222227}
+.sheet h3{margin:6px 0 16px;font-size:20px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .ico{width:44px;height:44px;font-size:22px;border-radius:12px}
+.fl{display:block;color:var(--mute);font-size:13px;margin:0 4px 6px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#fff;color:#111;padding:12px 20px;border-radius:99px;font-weight:600;font-size:14px;z-index:30}
+</style>
+</head>
+<body>
+
+<section id="auth">
+  <div class="box">
+    <div class="logo">SAMY MODS</div>
+    <div class="sub">PREMIUM APP MARKETPLACE</div>
+    <div class="tabs" role="tablist">
+      <button id="tIn" class="on" role="tab">Sign In</button>
+      <button id="tReg" role="tab">Register</button>
+    </div>
+    <div class="in hide" id="nameRow"><span>👤</span><input id="name" placeholder="Full name" autocomplete="name"></div>
+    <div class="in"><span>✉️</span><input id="email" type="email" placeholder="Email address" autocomplete="email"></div>
+    <div class="in"><span>🔒</span><input id="pw" type="password" placeholder="Password" autocomplete="current-password"></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="big" id="go">Sign In</button>
+    <div class="or">OR</div>
+    <button class="ghost" id="guest">Continue as Guest</button>
+    <p class="legal">By continuing you agree to our Terms &amp; Privacy Policy</p>
+  </div>
+</section>
+
+<section id="store" class="hide">
+  <header>
+    <span class="logo">SAMY MODS</span>
+    <input class="search" id="q" type="search" placeholder="Search apps">
+    <button class="pill" id="out">Sign out</button>
+  </header>
+  <main>
+    <div class="hello"><h2 id="hi">Welcome</h2><p>Pick an app and install it in one tap.</p></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+</section>
+
+<div id="modal" class="hide"><div class="sheet" id="sheet"></div></div>
+
+<div id="toast" class="hide" role="status"></div>
+
+<script>
+var APPS=[
+{n:"PixelPop Editor",c:"Photo",e:"🎨",bg:"#7c3aed",r:4.8,d:"48M",dl:"2M+",t:"Crop, retouch and add filters with one-tap presets. Works offline."},
+{n:"FitTrack",c:"Health",e:"🏃",bg:"#059669",r:4.6,d:"31M",dl:"900K+",t:"Log workouts, steps and water. Weekly goals keep you on track."},
+{n:"Notely",c:"Productivity",e:"📝",bg:"#2563eb",r:4.7,d:"22M",dl:"1M+",t:"Fast notes with folders, checklists and a clean dark mode."},
+{n:"Rush Racer",c:"Games",e:"🏎️",bg:"#dc2626",r:4.5,d:"180M",dl:"5M+",t:"Race through 40 tracks and unlock new cars as you win."},
+{n:"BudgetBuddy",c:"Finance",e:"💰",bg:"#d97706",r:4.4,d:"27M",dl:"600K+",t:"Track spending by category and see where your money goes each month."},
+{n:"Tune Box",c:"Music",e:"🎧",bg:"#db2777",r:4.7,d:"54M",dl:"3M+",t:"Stream playlists, download songs and set a sleep timer."},
+{n:"Lingo Quest",c:"Education",e:"🌍",bg:"#0891b2",r:4.9,d:"66M",dl:"4M+",t:"Learn a new language in five-minute daily lessons."},
+{n:"Block Builder",c:"Games",e:"🧱",bg:"#65a30d",r:4.3,d:"120M",dl:"1M+",t:"Stack, solve and build in this relaxing puzzle game."}
+];
+function ic(a){return a.img?'<span class="ico" style="background:url('+a.img+') center/cover"></span>':'<span class="ico" style="background:'+a.bg+'">'+a.e+'</span>'}
+var cat="All",$=function(i){return document.getElementById(i)};
+/* apps.json (made in admin.html) replaces the sample apps when it has entries */
+fetch("apps.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():[]}).then(function(l){if(Array.isArray(l)&&l.length){APPS=l;cat="All";chips();render()}}).catch(function(){});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var mode="in";
+function setMode(m){mode=m;$("tIn").className=m=="in"?"on":"";$("tReg").className=m=="reg"?"on":"";$("nameRow").className="in"+(m=="in"?" hide":"");$("go").textContent=m=="in"?"Sign In":"Create account";$("err").textContent=""}
+$("tIn").onclick=function(){setMode("in")};
+$("tReg").onclick=function(){setMode("reg")};
+function enter(label){$("auth").className="hide";$("store").className="";$("hi").textContent="Welcome, "+label;chips();render();window.scrollTo(0,0)}
+$("go").onclick=function(){
+  var e=$("email").value.trim(),p=$("pw").value,n=$("name").value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(e)){$("err").textContent="Enter a valid email address.";return}
+  if(p.length<6){$("err").textContent="Password must be at least 6 characters.";return}
+  if(mode=="reg"&&!n){$("err").textContent="Enter your name to register.";return}
+  enter(mode=="reg"?n:e.split("@")[0]);
+};
+$("guest").onclick=function(){enter("Guest")};
+$("out").onclick=function(){$("store").className="hide";$("auth").className="";$("pw").value=""};
+function chips(){
+  var cs=["All"];APPS.forEach(function(a){if(cs.indexOf(a.c)<0)cs.push(a.c)});
+  $("chips").innerHTML=cs.map(function(c){return '<button class="chip'+(c==cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+  Array.prototype.forEach.call($("chips").children,function(b){b.onclick=function(){cat=b.dataset.c;chips();render()}});
+}
+function render(){
+  var q=$("q").value.toLowerCase();
+  var l=APPS.map(function(a,i){a.i=i;return a}).filter(function(a){return(cat=="All"||a.c==cat)&&(a.n+a.c).toLowerCase().indexOf(q)>-1});
+  $("grid").innerHTML=l.length?l.map(function(a){return '<button class="app" data-i="'+a.i+'">'+ic(a)+'<span><b>'+esc(a.n)+'</b><small>'+esc(a.c)+' · ★ '+a.r+'</small></span><span class="get">Get</span></button>'}).join(""):'<div class="empty">No apps match your search. Try another name or category.</div>';
+  Array.prototype.forEach.call($("grid").querySelectorAll(".app"),function(b){b.onclick=function(){open(+b.dataset.i)}});
+}
+$("q").oninput=render;
+function open(i){
+  var a=APPS[i];
+  $("sheet").innerHTML='<div class="top">'+ic(a)+'<div><h3>'+esc(a.n)+'</h3><small style="color:var(--mute)">'+esc(a.c)+'</small></div></div><div class="stats"><div><b>★ '+a.r+'</b><small>Rating</small></div><div><b>'+a.d+'</b><small>Size</small></div><div><b>'+a.dl+'</b><small>Downloads</small></div></div><p>'+esc(a.t)+'</p><button class="big" id="inst">Install</button><button class="close" id="cl">Close</button>';
+  $("modal").className="";
+  $("cl").onclick=shut;
+  $("inst").onclick=function(){shut();if(a.link){toast("Opening download for "+a.n+"…");window.open(a.link,"_blank","noopener")}else toast("Downloading "+a.n+"…")};
+}
+function shut(){$("modal").className="hide"}
+$("modal").onclick=function(e){if(e.target==this)shut()};
+document.addEventListener("keydown",function(e){if(e.key=="Escape")shut()});
+var tm;function toast(t){var x=$("toast");x.textContent=t;x.className="";clearTimeout(tm);tm=setTimeout(function(){x.className="hide"},2200)}
+</script>
+</body>
+</html>
